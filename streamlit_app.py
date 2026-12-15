@@ -1,18 +1,16 @@
 # Import python packages
 import streamlit as st
 import os
-from snowflake.snowpark.context import get_active_session
 from snowflake.snowpark.functions import col
 
 # Write directly to the app
-st.title("My parents New Healthy Diner")
 st.title(f":cup_with_straw: Customize your Smoothie :cup_with_straw:")
 st.write(
   """Choose your favourite ingredients you want in your smoothie.
   """
 )
 
-cnx = st.connection("Snowflake")
+cnx = st.connection("snowflake")
 session = cnx.session()
 
 name_on_order = st.text_input("Name on Smoothie:")
